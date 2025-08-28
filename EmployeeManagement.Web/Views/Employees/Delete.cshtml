@@ -1,0 +1,18 @@
+@model Employee
+@{
+    ViewData["Title"] = "Deactivate Employee";
+}
+<h2>Deactivate Employee</h2>
+<p>Are you sure you want to deactivate this employee?</p>
+
+<div class="card">
+    <strong>@Model.FullName</strong><br/>
+    <span>@Model.Email</span><br/>
+    <span>@Model.Department</span>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="EmployeeId" />
+    <button type="submit" class="btn danger">Yes, Deactivate</button>
+    <a href="/Employees" class="btn secondary">Cancel</a>
+</form>

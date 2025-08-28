@@ -1,0 +1,14 @@
+@model Employee
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+<h2>Edit Employee</h2>
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="EmployeeId" />
+    <partial name="_Form" />
+    <div class="form-actions">
+    <button type="submit" class="btn btn-save">Save</button>
+    <a asp-action="Index" class="btn btn-cancel">Cancel</a>
+</div>
+    
+</form>

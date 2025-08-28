@@ -1,0 +1,38 @@
+@model Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+    string activeStatus = Model?.IsActive == true ? "Yes" : "No";
+    string doj = (Model?.DateOfJoining.HasValue == true)
+        ? Model.DateOfJoining.Value.ToString("dd MMM yyyy"):"N/A";
+}
+
+
+<div class="card employee-card">
+    <div class="card-header">
+        <div class="identity">
+            <div class="name">@Model?.FirstName @Model?.LastName</div>
+            <div class="meta">
+                <span class="badge">ID: @Model?.EmployeeId</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="details-list">
+            <p><strong>First Name :</strong> @Model?.FirstName</p>
+            <p><strong>Last Name :</strong> @Model?.LastName</p>
+            <p><strong>Email :</strong> <a href="mailto:@Model?.Email">@Model?.Email</a></p>
+            <p><strong>Phone :</strong> <a href="tel:@Model?.Phone">@Model?.Phone</a></p>
+            <p><strong>Department :</strong> @Model?.Department</p>
+            <p><strong>Date of Joining :</strong> @doj</p>
+            <p><strong>Active :</strong> @activeStatus</p>
+        </div>
+    </div>
+
+    <div class="card-footer actions-footer">
+        <a asp-action="Edit" asp-route-id="@Model?.EmployeeId" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        <a asp-action="Delete" asp-route-id="@Model?.EmployeeId" class="btn btn-danger">Deactivate</a>
+    </div>
+</div>

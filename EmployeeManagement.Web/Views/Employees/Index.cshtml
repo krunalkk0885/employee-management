@@ -1,0 +1,56 @@
+@model IEnumerable<Employee>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<h2>Employees</h2>
+
+<p>
+    <a class="btn" href="/Employees/Create">+ Add Employee</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Joined</th>
+            <th>Active</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr class="@(item.IsActive ? "" : "muted")">
+            <td>@item.EmployeeId</td>
+            <td>@item.FirstName</td>
+            <td>@item.LastName</td>
+            <td>@item.Email</td>
+            <td>@item.Phone</td>
+            <td>@item.Department</td>
+           <td>@(item.DateOfJoining.HasValue? item.DateOfJoining.Value.ToString("dd MMM yyyy"): "N/A")</td>
+            <td>@(item.IsActive ? "Yes" : "No")</td>
+            <td class="actions">
+                <a href="/Employees/Details/@item.EmployeeId">View</a> |
+                <a href="/Employees/Edit/@item.EmployeeId">Edit</a> |
+                @if (item.IsActive)
+                {
+                    <a href="/Employees/Delete/@item.EmployeeId">Deactivate</a>
+                }
+                else
+                {
+                    <form asp-action="Restore" asp-route-id="@item.EmployeeId" method="post" style="display:inline">
+                        <button type="submit" class="link-like">Restore</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

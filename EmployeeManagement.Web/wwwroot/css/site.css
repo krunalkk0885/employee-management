@@ -1,0 +1,394 @@
+/* --------------------------
+   Global Styles
+---------------------------*/
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    background: #f7f7fb;
+    color: #222;
+}
+
+.container { 
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* --------------------------
+   Header & Footer
+---------------------------*/
+.site-header { 
+    background: #fff;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.site-footer {
+    background: #fff;
+    border-top: 1px solid #eaeaea;
+    margin-top: 2rem;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+/* --------------------------
+   Flex Utilities
+---------------------------*/
+.flex {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* --------------------------
+   Logo & Icons
+---------------------------*/
+.logo {
+    height: 36px;
+}
+
+.icon {
+    height: 22px;
+    vertical-align: middle;
+}
+
+/* Awards image styling */
+.awards {
+    max-width: 100%;
+    height: 48px;
+    object-fit: contain;
+    opacity: .9;
+}
+
+/* --------------------------
+   Typography
+---------------------------*/
+h1 {
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+h2 {
+    margin-top: 1rem;
+}
+
+.nav a {
+    margin-left: 1rem;
+    text-decoration: none;
+    color: #333;
+}
+
+/* --------------------------
+   Alerts
+---------------------------*/
+.alert {
+    background: #e6ffed;
+    border: 1px solid #b7eb8f;
+    padding: .5rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+/* --------------------------
+   Table Styling
+---------------------------*/
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table th, .table td {
+    padding: .6rem .8rem;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.table tr:hover {
+    background: #fafafa;
+}
+
+.table tr.muted {
+    opacity: .6;
+}
+
+/* --------------------------
+   Buttons
+---------------------------*/
+.btn {
+    display: inline-block;
+    border: 1px solid #ddd;
+    background: #fff;
+    padding: .45rem .8rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: transform .06s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+}
+
+.btn:hover {
+    background: #f2f2f2;
+    transform: translateY(-1px);
+}
+
+/* Button variations */
+.btn.secondary { border-color: #ccc; }
+.btn.danger { border-color: #ff4d4f; }
+
+.btn-primary { background: #0d6efd; color: #fff; }
+.btn-primary:hover { box-shadow: 0 6px 18px rgba(13,110,253,.25); }
+
+.btn-secondary { background: #f1f5f9; color: #111827; border-color: #e5e7eb; }
+.btn-secondary:hover { box-shadow: 0 6px 18px rgba(0,0,0,.05); }
+
+.btn-danger { background: #ef4444; color: #fff; }
+.btn-danger:hover { box-shadow: 0 6px 18px rgba(239,68,68,.25); }
+
+.btn-save {
+    background-color: #28a745;   
+    color: #fff;
+    padding: 8px 16px;          
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn-save:hover {
+    background-color: #218838;  
+    transform: translateY(-1px);
+}
+
+.btn-cancel {
+    background-color: #dc3545;   
+    color: #fff;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-cancel:hover {
+    background-color: #c82333;  
+    transform: translateY(-1px);
+}
+
+/* Links styled as buttons */
+.link-like {
+    border: none;
+    background: none;
+    color: #0066cc;
+    cursor: pointer;
+}
+
+/* --------------------------
+   Card Layout
+---------------------------*/
+.card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(2,8,23,.06);
+    overflow: hidden;
+}
+
+/* Employee-specific card */
+.employee-card .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #e5e7eb;
+    background: linear-gradient(180deg, #f8fafc, #ffffff);
+}
+.employee-card .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+    background: #e0e7ff;
+    color: #3730a3;
+    border: 2px solid #c7d2fe;
+}
+.employee-card .identity .name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f172a;
+}
+.employee-card .identity .meta {
+    margin-top: 2px;
+}
+
+.employee-card .card-body {
+    padding: 18px;
+}
+
+/* --------------------------
+   Details Grid
+---------------------------*/
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+.detail {
+    padding: 12px;
+    border: 1px dashed #e5e7eb;
+    border-radius: 12px;
+    background: #fafafa;
+}
+.detail .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #6b7280;
+    margin-bottom: 6px;
+}
+.detail .value {
+    font-size: 15px;
+    color: #111827;
+    word-break: break-word;
+}
+.detail .value a { 
+    color: inherit; 
+    text-decoration: none; 
+    border-bottom: 1px dashed #d1d5db;
+}
+.detail .value a:hover { border-bottom-color: #9ca3af; }
+
+/* --------------------------
+   Badges
+---------------------------*/
+.badge {
+    display: inline-block;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #e5e7eb;
+}
+
+/* --------------------------
+   Forms
+---------------------------*/
+.form .form-row {
+    margin-bottom: .6rem;
+}
+
+.form label {
+    display: block;
+    margin-bottom: .2rem;
+}
+
+.form input[type="text"], 
+.form input[type="email"], 
+.form input[type="date"] {
+    padding: .45rem .6rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 40%;
+}
+
+/* Checkbox row */
+.form .checkbox {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+/* Validation errors */
+.text-danger {
+    display: block;
+    margin-top: 4px;
+    font-size: 15px;
+    color: #ef4444;
+}
+
+/* Form actions (Save / Cancel buttons) */
+.form-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+/* --------------------------
+   Page Header
+---------------------------*/
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px 0 18px;
+}
+.page-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+.page-header .actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* --------------------------
+   Inputs
+---------------------------*/
+.required {
+    color: red;
+    font-weight: 700; 
+}
+
+.medium-textbox { 
+    width: 300px; 
+    padding: 6px 10px; 
+    font-size: 14px; 
+    border-radius: 6px; 
+    border: 1px solid #ccc; 
+}
+
+.phone-box { 
+    width: 300px; 
+    padding: 6px 10px; 
+    font-size: 14px; 
+    border: 1px solid #888; 
+    border-radius: 6px; 
+}
+.phone-box:focus { 
+    border-color: #007bff; 
+    outline: none; 
+    box-shadow: 0 0 5px rgba(0,123,255,.5); 
+}
+
+/* --------------------------
+   Details List
+---------------------------*/
+.details-list p {
+    font-size: 15px;
+    margin: 8px 0;
+    color: #111827;
+}
+.details-list strong {
+    font-weight: 600;
+    margin-right: 6px;
+    color: #0f172a;
+}
+
+/* --------------------------
+   Card Footer (Actions)
+---------------------------*/
+.card-footer.actions-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 18px;
+    border-top: 1px solid #e5e7eb;
+    background: #f9fafb;
+}

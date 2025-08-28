@@ -1,0 +1,50 @@
+@{
+    var title = ViewData["Title"] as string ?? "Employee Management";
+}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title - Employee Management</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container flex">
+            <img src="~/img/image002.png" alt="Powerweave" class="logo" />
+            <h1>Employee Management</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert">@TempData["Message"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="container">
+            <img src="~/img/image003.png" alt="Awards" class="awards" />
+            <p>&copy; @DateTime.Now.Year - Employee Management</p>
+            <a target="_blank" href="https://www.youtube.com/"> <img class="icon" src="~/img/image006.png"
+                    alt="YouTube" /> </a>
+            <a target="_blank" href="https://www.linkedin.com/company/powerweave/"> <img class="icon"
+                    src="~/img/image005.png" alt="LinkedIn" /> </a>
+            <a target="_blank" href="https://www.powerweave.com/"> <img class="icon" src="~/img/image004.png"
+                    alt="Google" /> </a>
+        </div>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+</body>
+
+</html>
