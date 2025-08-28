@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS Employees (
     LastName VARCHAR(100) NOT NULL,
     Email VARCHAR(150) NOT NULL UNIQUE,
     Phone VARCHAR(15),
-    Department VARCHAR(100),
+    Department VARCHAR(100) NOT NULL,
     DateOfJoining DATE NOT NULL,
     IsActive BOOLEAN DEFAULT TRUE
 );
